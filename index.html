@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CropBot - Smart Crop Advisory System</title>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="src/styles/main.css">  
+
+    <!-- External Dependencies -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/11.1.1/marked.min.js"></script>
+
+    <!-- Meta Tags for SEO and PWA -->
+    <meta name="description" content="CropBot - AI-powered Smart Crop Advisory System for small and marginal farmers. Get expert farming advice, crop recommendations, and agricultural guidance.">
+    <meta name="keywords" content="agriculture, farming, crop advisory, AI assistant, farming guidance, agricultural technology">
+    <meta name="author" content="Smart Crop Advisory System">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="CropBot - Smart Crop Advisory System">
+    <meta property="og:description" content="AI-powered farming assistant providing expert agricultural guidance for small and marginal farmers.">
+    <meta property="og:type" content="website">
+
+    <!-- Performance Optimization -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://generativelanguage.googleapis.com">
+
+    <!-- Favicon (placeholder) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌾</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-seedling"></i>
+                    <span>CropBot</span>
+                </div>
+                <button class="theme-toggle desktop-only" id="themeToggle" title="Toggle theme" aria-label="Toggle dark/light theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+
+            <div class="sidebar-actions">
+                <button class="sidebar-toggle" id="sidebarToggle" title="Toggle sidebar" aria-label="Toggle sidebar">
+                    <i class="fas fa-list default-icon"></i>
+                    <i class="fas fa-arrow-left collapse-icon"></i>
+                </button>
+
+                <button class="new-chat-btn" onclick="clearChat()" aria-label="Start new conversation">
+                    <i class="fas fa-plus"></i>
+                    <span>New conversation</span>
+                </button>
+
+                <button class="new-chat-btn" id="apiKeyBtn" aria-label="Set API Key">
+                    <i class="fas fa-key"></i>
+                    <span>API Key</span>
+                </button>
+
+                <button class="theme-toggle collapsed-only" id="themeToggleCollapsed" title="Toggle theme" aria-label="Toggle dark/light theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+
+            <div class="chat-history" id="chatHistory">
+                <!-- Chat history items will be populated here -->
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Chat Header -->
+            <header class="chat-header">
+                <h1 class="chat-title">Smart Crop Advisory System</h1>
+                <div class="chat-status">
+                    <div class="status-dot"></div>
+                    <span id="connectionStatus">AI-Powered</span>
+                </div>
+            </header>
+
+            <!-- Chat Messages -->
+            <div class="chat-messages" id="chatMessages" aria-live="polite">
+                <!-- Welcome Message -->
+                <div class="welcome-message">
+                    <h1>🌾 Welcome to CropBot</h1>
+                    <p>Your AI-powered farming assistant with conversation memory. Ask me anything about agriculture, and I'll provide expert guidance tailored specifically for small and marginal farmers.</p>
+
+                    <div class="welcome-features">
+                        <div class="feature-card">
+                            <i class="fas fa-seedling"></i>
+                            <h3>Crop Selection</h3>
+                            <p>Get personalized crop recommendations based on season, soil, and location</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-bug"></i>
+                            <h3>Pest Management</h3>
+                            <p>Identify and control pests using organic and sustainable methods</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-tint"></i>
+                            <h3>Irrigation Guidance</h3>
+                            <p>Optimize water usage with smart irrigation scheduling and techniques</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>Market Intelligence</h3>
+                            <p>Stay updated with current market prices and selling strategies</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <div class="quick-actions-grid">
+                    <button class="quick-btn" aria-label="Get crop selection advice">
+                        🌱 Crop Selection
+                    </button>
+                    <button class="quick-btn" aria-label="Get pest control guidance">
+                        🐛 Pest Control
+                    </button>
+                    <button class="quick-btn" aria-label="Create irrigation plan">
+                        💧 Irrigation Plan
+                    </button>
+                    <button class="quick-btn" aria-label="Get market information">
+                        📈 Market Info
+                    </button>
+                    <button class="quick-btn" aria-label="Learn about soil health">
+                        🌍 Soil Health
+                    </button>
+                    <button class="quick-btn" aria-label="Find government schemes">
+                        🏛️ Govt Schemes
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat Input -->
+            <div class="chat-input-container">
+                <div class="input-wrapper">
+                    <div class="input-group">
+                        <button id="voiceBtn" class="voice-btn" title="Voice Input" aria-label="Start voice input">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <input
+                            type="text"
+                            id="messageInput"
+                            placeholder="Message CropBot..."
+                            maxlength="2000"
+                            aria-label="Type your message"
+                            autocomplete="off"
+                        >
+                        <button id="sendBtn" aria-label="Send message">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div class="input-info">
+                        <small>CropBot can make mistakes. Please verify important agricultural information.</small>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Main Application Script -->
+    <script type="module" src="src/app.js"></script>
+
+    <!-- Simple API Key setup helper for non-developers -->
+    <script>
+      (function () {
+        function setupBtn() {
+          var btn = document.getElementById('apiKeyBtn');
+          if (!btn) return;
+          btn.addEventListener('click', function () {
+            try {
+              var existing = localStorage.getItem('cropbot-api-key') || '';
+              var key = prompt('Enter your Google Gemini API key (leave blank to clear):', existing);
+              if (key === null) return; // cancelled
+              key = (key || '').trim();
+              if (!key) {
+                localStorage.removeItem('cropbot-api-key');
+                alert('API key cleared.');
+              } else {
+                localStorage.setItem('cropbot-api-key', key);
+                alert('API key saved.');
+              }
+              // Reload so services pick up the new key
+              location.reload();
+            } catch (e) {
+              alert('Could not save API key: ' + e.message);
+            }
+          });
+        }
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', setupBtn);
+        } else {
+          setupBtn();
+        }
+      })();
+    </script>
+
+    <!-- Fallback for browsers without module support -->
+    <script nomodule>
+        console.warn('This browser does not support ES6 modules. Please use a modern browser for the best experience.');
+        document.body.innerHTML = '<div style="padding: 40px; text-align: center;"><h1>Browser Not Supported</h1><p>Please use a modern browser that supports ES6 modules for the best CropBot experience.</p></div>';
+    </script>
+</body>
+</html>

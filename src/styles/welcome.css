@@ -1,0 +1,71 @@
+/* Welcome Message Component Styles */
+
+.welcome-message {
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 60px 40px;
+}
+
+/* Better centering when sidebar is collapsed */
+.container.sidebar-collapsed .welcome-message {
+    max-width: 1200px;
+    padding: 80px 60px;
+}
+
+.welcome-message h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--text-primary);
+}
+
+.welcome-message p {
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin-bottom: 32px;
+    line-height: 1.5;
+}
+
+.welcome-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+    max-width: 100%;
+}
+
+.feature-card {
+    background-color: var(--bg-secondary);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    text-align: center;
+    transition: all 0.2s ease;
+}
+
+.feature-card:hover {
+    background-color: var(--bg-tertiary);
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
+}
+
+.feature-card i {
+    font-size: 24px;
+    color: var(--accent-color);
+    margin-bottom: 12px;
+}
+
+.feature-card h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.feature-card p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin: 0;
+    line-height: 1.4;
+}
